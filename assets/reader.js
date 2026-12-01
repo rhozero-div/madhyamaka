@@ -35,7 +35,7 @@ const KZ = { "原義": "原義", "觀義": "觀義", "串講": "串講" };
 const kn = k => KZ[k] || k;
 
 let DOC = null, NOTES = [], META = {}, MODE = "long";
-let TERMS = [], AUTO = [], TMAP = new Map();
+let TERMS = [], AUTO = [], TMAP = new Map(), NLIST = [];
 let JUAN = 1, LIVE = true, FS = +(localStorage.getItem("nz_fs") || 18);
 // 靜態託管（GitHub Pages）沒有 api/*，此時 LIVE=false、READONLY=true：
 // 注文改讀 annotations/<id>.json，頁面只供閱讀，不給加注、改注、刪注的入口。
@@ -103,6 +103,7 @@ async function loadTerms() {
     } catch (e) { /* 無術語檔案也能照常讀經 */ }
   }
   TERMS = (d && d.terms) || [];
+  NLIST = (d && d.nolink) || [];   // 術語表頂層 nolink：此中字串不自動加鏈
   buildTermIndex();
 }
 
@@ -144,13 +145,24 @@ function termize(text, seen) {
   const insideLonger = (i, len) =>
     occAll.some(o => o.len > len && o.a <= i && i + len <= o.b);
 
+  // 術語只是某個固定複合詞的構詞成分時，不鏈。如「假名」在「假名生」「假名滅」
+  // 中只是詞素，不是所說的那個術語。名單由術語表頂層 nolink 給出，改詞不必動注文。
+  const blocks = [];
+  for (const w of NLIST) {
+    if (!w) continue;
+    let i = out.indexOf(w);
+    while (i >= 0) { blocks.push({ a: i, b: i + w.length }); i = out.indexOf(w, i + 1); }
+  }
+  const insideNoLink = (i, len) =>
+    blocks.some(o => o.a <= i && i + len <= o.b);
+
   for (const t of AUTO) {
     if (seen && seen.has(t.k)) continue;
     if (spans.some(s => s.key === t.k)) continue;
     let hit = -1, len = 0;
     for (const c of [t.k].concat(t.aka)) {
       let i = out.indexOf(c);
-      while (i >= 0 && insideLonger(i, c.length)) i = out.indexOf(c, i + 1);
+      while (i >= 0 && (insideLonger(i, c.length) || insideNoLink(i, c.length))) i = out.indexOf(c, i + 1);
       if (i >= 0 && (hit < 0 || i < hit)) { hit = i; len = c.length; }
     }
     if (hit < 0) continue;
