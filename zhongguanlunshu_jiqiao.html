@@ -19,10 +19,10 @@
   font-size:18.5px;line-height:2.1;letter-spacing:.035em;color:var(--ink);
 }
 .say span{display:block}
+.say .gap{height:12px}
 .say b{font-weight:600;color:var(--red)}
-.say .hd{font-family:var(--sans);font-size:12px;font-weight:400;letter-spacing:.14em;color:var(--gold);margin:16px 0 2px}
+.say .hd{font-family:var(--sans);font-size:12px;font-weight:400;letter-spacing:.14em;color:var(--gold);margin:20px 0 6px}
 .say .hd:first-child{margin-top:0}
-.say .hd + span{margin-bottom:10px}
 .src-note{margin-top:18px;font-size:13px;color:var(--ink-3)}
 .src-note summary{font-family:var(--sans);letter-spacing:.1em;cursor:pointer;color:var(--ink-3)}
 .src-note summary:hover{color:var(--red)}
@@ -31,7 +31,21 @@
 .where{font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;color:var(--ink-2)}
 .loc{font-family:var(--sans);font-size:11px;letter-spacing:.06em;color:var(--gold)}
 .note-back{margin-top:46px;font-family:var(--sans);font-size:12px;letter-spacing:.1em;color:var(--ink-3)}
+.fig{margin:2px 0 20px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:14px 6px 10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{font-family:var(--serif);font-size:20px;fill:var(--ink);letter-spacing:.04em}
+.fig .lb{font-family:var(--sans);font-size:11.5px;fill:var(--gold);letter-spacing:.16em}
+.fig .tg text{font-family:var(--sans);font-size:11px;fill:var(--ink-3);letter-spacing:.12em}
+.fig .ln path{stroke:rgba(33,30,25,.26);stroke-width:1;fill:none}
+.fig .ln path.dash{stroke-dasharray:2 3}
+.fig .r{fill:var(--red)}
+.fig2{display:flex;gap:6px;align-items:flex-start}
+.fig2 svg{flex:1 1 0;min-width:0;width:auto}
 .note-back a:hover{color:var(--red)}
+@media (max-width:640px){
+  .fig2{flex-direction:column;align-items:stretch}
+  .fig2 svg{flex:none;width:100%}
+}
 @media (max-width:720px){
   .note-page{padding:42px 16px 90px}
   .note-h1{font-size:27px}
@@ -51,7 +65,7 @@
 
   <p class="note-kicker">From the Commentary</p>
   <h1 class="note-h1">機巧抄</h1>
-  <p class="note-sub">《中觀論疏》隨得隨錄。<br>今錄二則，後有所得再續。</p>
+  <p class="note-sub">《中觀論疏》隨得隨錄。<br>今錄四則，後有所得再續。</p>
 
   <section class="entry">
     <p class="entry-no">其一</p>
@@ -116,6 +130,138 @@
         <span class="where">卷一·本　〈因緣品第一〉「正名門」　答「略明十義」第八義</span><br>
         「此論雖無法不窮、無言不盡，統其要歸會通二諦。然二諦隨處明之，今就因緣辨則其言顯易，因緣宛然常畢竟空名第一義，雖畢竟空而因緣宛然稱為世諦。此論正申二諦，故觀因緣。」<br>
         <span class="loc">段 pT42p0005c2311-4q2c　｜　T42.1824.0006c05–0006c09</span>
+      </p>
+    </details>
+  </section>
+
+  <section class="entry">
+    <p class="entry-no">其三</p>
+    <div class="fig fig2">
+      <svg viewBox="0 0 300 420" role="img" aria-label="他宗一軌：有有可有、生不由滅、生非滅生、自生、實生、二邊非中道">
+        <defs>
+          <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="rgba(33,30,25,.32)"/>
+          </marker>
+        </defs>
+        <text x="150" y="26" text-anchor="middle" class="lb">他</text>
+        <g class="ln">
+          <path d="M150 72 V 90" marker-end="url(#ar1)"/>
+          <path d="M150 132 V 150" marker-end="url(#ar1)"/>
+          <path d="M150 192 V 210" marker-end="url(#ar1)"/>
+          <path d="M150 252 V 270" marker-end="url(#ar1)"/>
+          <path d="M150 312 V 330" marker-end="url(#ar1)"/>
+        </g>
+        <text x="150" y="62" text-anchor="middle">有有可有則有生可生</text>
+        <text x="150" y="122" text-anchor="middle"><tspan>有生可生，生</tspan><tspan class="r">不由</tspan><tspan>滅</tspan></text>
+        <text x="150" y="182" text-anchor="middle">生不由滅，生非滅生</text>
+        <text x="150" y="242" text-anchor="middle"><tspan>生非滅生，故生是</tspan><tspan class="r">自生</tspan></text>
+        <text x="150" y="302" text-anchor="middle"><tspan>自生則是</tspan><tspan class="r">實</tspan><tspan>生</tspan></text>
+        <text x="150" y="362" text-anchor="middle">實生實滅則是二邊</text>
+        <text x="150" y="392" text-anchor="middle">故非中道</text>
+      </svg>
+      <svg viewBox="0 0 300 420" role="img" aria-label="今明一軌：無有可有、由滅故生、生是滅生、不自生、假說生、世諦中道">
+        <defs>
+          <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="rgba(33,30,25,.32)"/>
+          </marker>
+        </defs>
+        <text x="150" y="26" text-anchor="middle" class="lb">今</text>
+        <g class="ln">
+          <path d="M150 72 V 90" marker-end="url(#ar2)"/>
+          <path d="M150 132 V 150" marker-end="url(#ar2)"/>
+          <path d="M150 192 V 210" marker-end="url(#ar2)"/>
+          <path d="M150 252 V 270" marker-end="url(#ar2)"/>
+          <path d="M150 312 V 330" marker-end="url(#ar2)"/>
+        </g>
+        <text x="150" y="62" text-anchor="middle">無有可有，以空故有</text>
+        <text x="150" y="122" text-anchor="middle"><tspan>無生可生，</tspan><tspan class="r">由</tspan><tspan>滅故生</tspan></text>
+        <text x="150" y="182" text-anchor="middle">由滅故生，生是滅生</text>
+        <text x="150" y="242" text-anchor="middle"><tspan>生是滅生，生</tspan><tspan class="r">不自生</tspan></text>
+        <text x="150" y="302" text-anchor="middle"><tspan>生非自生，但世諦故</tspan><tspan class="r">假</tspan><tspan>說生</tspan></text>
+        <text x="150" y="362" text-anchor="middle">假生不生、假滅不滅</text>
+        <text x="150" y="392" text-anchor="middle">不生不滅名世諦中道</text>
+      </svg>
+    </div>
+    <details class="src-note">
+      <summary>疏文出處</summary>
+      <p>
+        <span class="where">卷一·本　〈因緣品第一〉「釋八不」　述師三種方言·第二方言「今明三中」　破他三中之後</span><br>
+        「答：他有有可有則有生可生，則有生可生則有滅可滅。有生可生，生不由滅；有滅可滅，滅不由生。生不由滅，生非滅生；滅不由生，滅非生滅。生非滅生，故生是自生；滅非生滅，故滅是自滅。自生則是實生，自滅則是實滅，實生實滅則是二邊，故非中道。」<br>
+        <span class="loc">段 pT42p0007b1809-3q14　｜　T42.1824.0011a29–0011b05</span>
+      </p>
+      <p>
+        <span class="where">同段　立自三中</span><br>
+        「今明無有可有，以空故有，則無生可生，亦無滅可滅。無生可生，由滅故生；無滅可滅，由生故滅。由滅故生，生是滅生；由生故滅，滅是生滅。生是滅生，生不自生；滅是生滅，滅不自滅。生非自生，但世諦故假說生；滅非自滅，但世諦故假說滅。假生不生、假滅不滅，不生不滅名世諦中道。」<br>
+        <span class="loc">段 pT42p0007b1809-3q14　｜　T42.1824.0011b06–0011b12</span>
+      </p>
+    </details>
+  </section>
+
+  <section class="entry">
+    <p class="entry-no">其四</p>
+    <div class="fig">
+      <svg viewBox="0 0 640 450" role="img" aria-label="三中遞進：雙非為中道，即此為假名，假開二諦，二諦各論中道，二諦合明中道">
+        <g class="ln">
+          <path d="M320 68 V 92"/>
+          <path d="M320 142 L 186 172"/>
+          <path d="M320 142 L 454 172"/>
+          <path d="M186 228 V 250"/>
+          <path d="M454 228 V 250"/>
+          <path d="M186 338 L 320 378"/>
+          <path d="M454 338 L 320 378"/>
+        </g>
+        <text x="320" y="34" text-anchor="middle">非生非不生</text>
+        <text x="320" y="56" text-anchor="middle" class="lb">中道</text>
+
+        <text x="320" y="112" text-anchor="middle">生而不生</text>
+        <text x="320" y="134" text-anchor="middle" class="lb">假名</text>
+
+        <text x="186" y="192" text-anchor="middle">假生</text>
+        <text x="186" y="214" text-anchor="middle" class="lb">世諦</text>
+        <text x="454" y="192" text-anchor="middle">假不生</text>
+        <text x="454" y="214" text-anchor="middle" class="lb">真諦</text>
+
+        <text x="186" y="276" text-anchor="middle">不可言生、</text>
+        <text x="186" y="300" text-anchor="middle">不可言不生</text>
+        <text x="186" y="324" text-anchor="middle" class="lb">世諦中道</text>
+        <text x="454" y="276" text-anchor="middle">不可言不生、</text>
+        <text x="454" y="300" text-anchor="middle">不可言非不生</text>
+        <text x="454" y="324" text-anchor="middle" class="lb">真諦中道</text>
+
+        <text x="320" y="406" text-anchor="middle">非生滅非無生滅</text>
+        <text x="320" y="428" text-anchor="middle" class="lb">合明中道</text>
+
+        <g class="tg">
+          <text x="330" y="84">即</text>
+          <text x="320" y="164" text-anchor="middle">開為二</text>
+          <text x="320" y="360" text-anchor="middle">合</text>
+        </g>
+      </svg>
+    </div>
+    <blockquote class="say">
+      <span>然非生非不生<b>既是</b>中道，</span>
+      <span>而生而不生<b>即是</b>假名，</span>
+      <span>此假生假不生<b>即是</b>二諦。</span>
+      <span class="gap"></span>
+      <span>假生不可言生、不可言不生，即是世諦中道。</span>
+      <span>假不生不可言不生、不可言<b>非不生</b>，名為真諦中道。</span>
+      <span class="gap"></span>
+      <span>然世諦生滅是無生滅生滅，第一義無生滅是生滅無生滅。</span>
+      <span>然無生滅生滅豈是<b>生滅</b>？</span>
+      <span>生滅無生滅豈是<b>無生滅</b>？</span>
+      <span>故非生滅非無生滅。</span>
+    </blockquote>
+    <details class="src-note">
+      <summary>疏文出處</summary>
+      <p>
+        <span class="where">卷一·本　〈因緣品第一〉「釋八不」　述師三種方言·第一方言　橫破竪窮之後</span><br>
+        「然非生非不生既是中道，而生而不生即是假名，此假生假不生即是二諦，故以無生滅生滅以為世諦，以生滅無生滅為第一義諦。然假生不可言生、不可言不生，即是世諦中道。假不生不可言不生、不可言非不生，名為真諦中道。此是二諦各論中道。」<br>
+        <span class="loc">段 pT42p0007b1809-3q10　｜　T42.1824.0010c21–0010c27</span>
+      </p>
+      <p>
+        <span class="where">同段　二諦合明</span><br>
+        「然世諦生滅是無生滅生滅，第一義無生滅是生滅無生滅。然無生滅生滅豈是生滅？生滅無生滅豈是無生滅？故非生滅非無生滅，名二諦合明中道也。」<br>
+        <span class="loc">段 pT42p0007b1809-3q10　｜　T42.1824.0010c27–0011a02</span>
       </p>
     </details>
   </section>
