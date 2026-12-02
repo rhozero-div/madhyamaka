@@ -28,14 +28,27 @@ def fetch(text_id):
     """text_id 如 T25n1509，返回去標籤後帶 ⟦行號⟧ 的全文。"""
     if text_id in _cache:
         return _cache[text_id]
-    path = CANON / (text_id + ".xml")
-    if not path.exists() or path.stat().st_size < 1024:
+    # 大正藏同一經號有分本者，檔名作 T50n2047a / T50n2047b，故一併試
+    cands = [text_id, text_id + "a", text_id + "b"]
+    path = None
+    for name in cands:
+        p = CANON / (name + ".xml")
+        if p.exists() and p.stat().st_size >= 1024:
+            path = p
+            break
+    if path is None:
         vol = re.match(r"T(\d\d)", text_id).group(1)
-        url = BASE.format(v=vol, f=text_id)
         CANON.mkdir(parents=True, exist_ok=True)
-        print("下載", url)
-        # urllib 對大檔常中斷，改走 curl 續傳
-        subprocess.run(["curl", "-sL", "--retry", "3", "-C", "-", "-o", str(path), url], check=True)
+        for name in cands:
+            url = BASE.format(v=vol, f=name)
+            print("下載", url)
+            # urllib 對大檔常中斷，改走 curl 續傳
+            subprocess.run(["curl", "-sL", "--retry", "3", "-o", str(CANON / (name + ".xml")), url], check=True)
+            if (CANON / (name + ".xml")).stat().st_size >= 1024:
+                path = CANON / (name + ".xml")
+                break
+    if path is None:
+        raise SystemExit("找不到藏經檔：" + text_id)
     raw = path.read_text(encoding="utf-8")
     body = re.search(r"<body>(.*)</body>", raw, re.S).group(1)
     body = re.sub(r"<app[^>]*>.*?</app>", "", body, flags=re.S)

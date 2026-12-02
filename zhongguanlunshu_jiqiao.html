@@ -39,6 +39,21 @@
 .fig .ln path{stroke:rgba(33,30,25,.26);stroke-width:1;fill:none}
 .fig .ln path.dash{stroke-dasharray:2 3}
 .fig .r{fill:var(--red)}
+.cmp{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:2px 2px 0}
+.cmp table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp thead th{font-family:var(--sans);font-size:10.5px;font-weight:400;letter-spacing:.22em;color:var(--gold);text-align:left;padding:13px 14px 9px}
+.cmp thead th:nth-child(1){width:19%}
+.cmp thead th:nth-child(2){width:30%}
+.cmp thead th:nth-child(3){width:30%}
+.cmp thead th:nth-child(4){width:21%}
+.cmp tbody th{font-family:var(--serif);font-size:16.5px;font-weight:500;letter-spacing:.05em;color:var(--ink);text-align:left;padding:14px;vertical-align:top;width:19%;border-top:1px solid var(--line)}
+.cmp tbody td{font-family:var(--serif);font-size:16.5px;line-height:1.85;letter-spacing:.03em;color:var(--ink);padding:14px;vertical-align:top;border-top:1px solid var(--line)}
+.cmp tbody td.src{font-family:var(--sans);font-size:11.5px;line-height:1.75;letter-spacing:.06em;color:var(--ink-3);width:21%}
+.cmp tbody tr.grp th{font-family:var(--sans);font-size:10.5px;font-weight:400;letter-spacing:.2em;color:var(--gold);text-align:left;padding:16px 14px 9px;width:auto;border-top:1px solid var(--line)}
+.cmp tbody tr.grp:first-child th{border-top:0;padding-top:13px}
+.cmp i{display:block;font-style:normal;font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);margin-top:6px}
+.cmp-foot{margin:0;padding:13px 14px 15px;border-top:1px solid var(--line)}
+.cmp-foot span{display:block;font-size:12.5px;line-height:1.95;color:var(--ink-3)}
 .fig2{display:flex;gap:6px;align-items:flex-start}
 .fig2 svg{flex:1 1 0;min-width:0;width:auto}
 .note-back a:hover{color:var(--red)}
@@ -50,6 +65,15 @@
   .note-page{padding:42px 16px 90px}
   .note-h1{font-size:27px}
   .say{padding:18px 17px;font-size:16.5px}
+  .cmp thead th{padding:11px 9px 7px;letter-spacing:.1em}
+  .cmp thead th:nth-child(1){width:23%}
+  .cmp thead th:nth-child(2){width:29%}
+  .cmp thead th:nth-child(3){width:26%}
+  .cmp thead th:nth-child(4){width:22%}
+  .cmp tbody th,.cmp tbody td{padding:11px 9px;font-size:15px}
+  .cmp tbody td.src{font-size:10.5px;letter-spacing:.02em}
+  .cmp tbody tr.grp th{padding:13px 9px 7px;letter-spacing:.12em}
+  .cmp-foot{padding:11px 9px 13px}
 }
 </style>
 </head>
@@ -65,7 +89,7 @@
 
   <p class="note-kicker">From the Commentary</p>
   <h1 class="note-h1">機巧抄</h1>
-  <p class="note-sub">《中觀論疏》隨得隨錄。<br>今錄四則，後有所得再續。</p>
+  <p class="note-sub">《中觀論疏》隨得隨錄。<br>今錄五則，後有所得再續。</p>
 
   <section class="entry">
     <p class="entry-no">其一</p>
@@ -265,6 +289,66 @@
       </p>
     </details>
   </section>
+
+  <section class="entry">
+    <p class="entry-no">其五</p>
+    <div class="cmp">
+      <table>
+        <thead>
+          <tr><th>名目</th><th>體</th><th>用</th><th>出處</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>二諦<i>體用·理教·中假</i></th>
+            <td>不二<i>理、中、非真非俗</i></td>
+            <td>二<i>教、假、真俗</i></td>
+            <td class="src">攝山，疏引<br>《二諦義》卷下</td>
+          </tr>
+          <tr>
+            <th>教<i>教體·教用</i></th>
+            <td>所申<i>二諦、八不中道</i></td>
+            <td>能說<i>二智</i></td>
+            <td class="src">疏「論開合」</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="cmp-foot">
+        <span>「真俗為用，亦名理教、亦名中假。」</span>
+        <span>「此是一往開於體用，故體稱為中、用名為假。」</span>
+        <span>「因緣體用即寂滅性，云何更守此言耶？」</span>
+      </p>
+    </div>
+    <details class="src-note">
+      <summary>疏文出處</summary>
+      <p>
+        <span class="where">卷一·本　〈因緣品第一〉「論開合」　就牒八不分三別</span><br>
+        「就牒八不分為三別：第一正牒八不，明所申教體；第二半偈，歎八不之用；第三半偈，敬人美法。初明教體，即是二諦；次明教用，即是二智。」<br>
+        <span class="loc">段 pT42p0007b1809-2q12　｜　T42.1824.0009b17–0009b20</span>
+      </p>
+      <p>
+        <span class="where">卷二·末　〈因緣品第一〉「青目釋八不」　總釋兩偈意</span><br>
+        「又歎佛者，明教用也；辯第一義者，明教體也。教用謂顯正破邪，教體即八不中道。又歎佛明二智中道，辯第一義明二諦中道。」<br>
+        <span class="loc">段 pT42p0034a2401　｜　T42.1824.0034b03–0034b06</span>
+      </p>
+      <p>
+        <span class="where">卷二·本　〈因緣品第一〉「正宗門」　問「中假何別」</span><br>
+        「問：若爾，攝山大師云何非有非無名為中道，而有而無稱為假名。即體稱為中、用即是假。云何無別？答：此是一往開於體用，故體稱為中、用名為假。」<br>
+        <span class="loc">段 pT42p0022b0208q21　｜　T42.1824.0022c27–0023a01</span>
+      </p>
+      <p>
+        <span class="where">卷二·本　〈因緣品第一〉「正宗門」　問「單明真俗是何中何假」</span><br>
+        「答：一往目之非真俗為體假、真俗為用假，真俗為用中、非真俗為體中。所以作此語者，為欲釋論文中假，故一往立於體用……若守此語作解者，其過更深。」<br>
+        <span class="loc">段 pT42p0026c0509q8　｜　T42.1824.0027b02–0027b07</span>
+      </p>
+      <p>
+        <span class="where">《二諦義》卷下　明二諦體</span><br>
+        「今明即以非真非俗為二諦體。真俗為用，亦名理教、亦名中假。中假重名中假，理教重為理教，亦體用重為體用，故不二為體、二為用。」<br>
+        <span class="loc">T45.1854.0108b16–0108b19</span>
+      </p>
+    </details>
+  </section>
+
+  
 
   <p class="note-back"><a href="T42n1824.html">← 返回《中觀論疏》</a></p>
 
