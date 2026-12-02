@@ -253,10 +253,13 @@ body.ro #tip{pointer-events:none}
 #toc.on{transform:none}
 .toc-in{padding:18px 16px 60px}
 .toc-t{font-family:var(--sans);font-size:10.5px;letter-spacing:.28em;color:var(--ink-3);margin:0 0 12px}
-.toc-j{display:block;padding:6px 8px;border-radius:4px;font-size:14px;color:var(--ink-2);cursor:pointer;transition:.15s}
-.toc-j:hover{background:rgba(33,30,25,.05);color:var(--ink)}
-.toc-j.on{color:var(--red);background:rgba(156,58,48,.07)}
-.toc-j small{font-family:var(--sans);font-size:10.5px;color:var(--ink-3);margin-left:6px}
+.toc-j{display:block;padding:14px 0 5px;border-top:1px solid var(--line-2);font-family:var(--sans);
+  font-size:11px;letter-spacing:.18em;color:var(--ink-3);cursor:pointer;transition:.15s}
+.toc-j:first-child{border-top:0;padding-top:2px}
+.toc-j:hover{color:var(--ink)}
+.toc-j.on{color:var(--red)}
+.toc-j small{font-family:var(--sans);font-size:10.5px;letter-spacing:.04em;color:var(--ink-3);margin-left:6px}
+.toc-j.on small{color:var(--red)}
 
 /* 潔本 */
 body.clean .mark{display:none}
@@ -471,13 +474,13 @@ body.frontview #body{max-width:760px}
   border-left-color:rgba(33,30,25,.14);margin-top:.9em}
 .sec.lv5{font-size:calc(var(--fs)*.84);margin-left:3.5em;color:var(--ink-3);
   border-left-color:rgba(33,30,25,.1);margin-top:.7em}
-.toc-s{display:block;padding:.18em 0 .18em 1.1em;font-size:.86em;color:var(--ink-2);
+.toc-s{display:block;padding:.18em 0 .18em 2.05em;font-size:.86em;color:var(--ink-2);
   text-decoration:none;line-height:1.5}
-.toc-s.lv3{padding-left:2em}
-.toc-s.lv4{padding-left:2.9em}
-.toc-s.lv5{padding-left:3.7em}
+.toc-s.lv3{padding-left:2.95em}
+.toc-s.lv4{padding-left:3.85em}
+.toc-s.lv5{padding-left:4.75em}
 .toc-s:hover{color:var(--red)}
-.toc-p{display:block;padding:.32em 0 .18em;font-size:.95em;color:var(--ink);font-weight:500;
+.toc-p{display:block;padding:.32em 0 .18em .95em;font-size:.95em;color:var(--ink);font-weight:500;
   text-decoration:none;margin-top:.35em;letter-spacing:.02em}
 .toc-p:hover{color:var(--red)}
 /* 問答分節：問頂格、答縮進一字，段間略留白 */
