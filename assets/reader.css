@@ -48,6 +48,7 @@ a{color:inherit;text-decoration:none}
 .unit{
   font-size:var(--fs);line-height:2.06;letter-spacing:.012em;
   text-indent:2em;margin:0 0 .38em;text-align:justify;
+  line-break:strict;word-break:normal;
 }
 .qw{color:var(--red);font-weight:400}
 .aw{color:var(--jade);font-weight:400}

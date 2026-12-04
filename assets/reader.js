@@ -595,7 +595,10 @@ function markAt(n) {
 }
 
 function addPara(frag, p) {
-  const cuts = (p.cuts && p.cuts.length > 1) ? p.cuts : [0, p.t.length];
+  // 以碼位（code point）計，與注釋、cuts 的 offset 一致。
+  // 若用 p.t.slice，BMP 以外的字在 JS 佔兩個單位，其後所有位置都會錯一格。
+  const chars = Array.from(p.t);
+  const cuts = (p.cuts && p.cuts.length > 1) ? p.cuts : [0, chars.length];
   // 底本分段的引文，照大正藏體例只在引文最終處收號，中間各段僅段首開號。
   // 本段止處若引文未收，末尾補一個淡色收號，免讀者以為漏排；真收號處不補。
   const fill = Math.max(0, (p.t.match(/「/g) || []).length - (p.t.match(/」/g) || []).length);
@@ -617,11 +620,13 @@ function addPara(frag, p) {
       const cut = Math.max(a, Math.min(markAt(n), b));
       // 落在段末的注，要排在補收號之後，否則會插進引號裡面
       if (cut >= b) { tail += sup; return; }
-      html += esc(p.t.slice(cur, cut)) + sup;
+      html += esc(chars.slice(cur, cut).join("")) + sup;
       cur = cut;
     });
-    html += esc(p.t.slice(cur, b));
-    html = html.replace(/問：/g, '<span class="qw">問：</span>').replace(/答：/g, '<span class="aw">答：</span>');
+    html += esc(chars.slice(cur, b).join(""));
+    // 「問：」著紅；唯「答第四問／第五問／第六問」三處的「問」不著（那是答語的標題，非問句起頭）
+    html = html.replace(/(答第[四五六]問：)|問：/g, (m, keep) => keep || '<span class="qw">問：</span>')
+               .replace(/答：/g, '<span class="aw">答：</span>');
     if (last && fill) {
       html += '<span class="qfill" title="底本此段止處引文未收，此號為便讀補足，非原文">' +
         "」".repeat(fill) + "</span>";
