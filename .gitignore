@@ -23,6 +23,7 @@ text/*.bak*.json
 # 各處手動留的上一版
 assets/_*.bak*
 中觀論疏/_*.bak*
+zhongguanlunshu_jiqiao.bak-*.html
 
 # 书单每次落盘前留的上一版
 books.json.bak
