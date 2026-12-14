@@ -12,6 +12,10 @@ sources/
 tools/*
 !tools/verify_quotes.py
 
+# KDP Select 独家：《金刚经》《心经》完整注文只留本机，线上只读 web.json 节选
+annotations/T08n0235.json
+annotations/T08n0251.json
+
 # 注文与术语的历次备份，不入库
 annotations/_*.json
 glossary/_*.json

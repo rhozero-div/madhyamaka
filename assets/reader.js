@@ -23,6 +23,9 @@ const escA = s => esc(s).replace(/"/g, "&quot;");
 const TEXT = document.body.dataset.text || "T42n1824";
 // 靜態託管（GitHub Pages）判別：只有本機才會有 serve.py 的 api/*
 const STATIC_HOST = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+// KDP Select 獨家：線上只公開《金剛經》《心經》的節選注文（annotations/<id>.web.json）；
+// 完整注文只留本機，故線上改讀 web 版，本機仍用完整檔。
+const WEB_EXCERPT = STATIC_HOST && (TEXT === "T08n0235" || TEXT === "T08n0251");
 // 欄位（parts 的 k）可由 text/<id>.json 的 layers 指定；未指定者用舊三欄。
 // 心經、金剛經用原義／觀義／串講；《中觀論疏》用所破／疏義／對頌。
 const DEF_SLOTS = ["原義", "觀義", "串講"];
@@ -250,9 +253,11 @@ async function boot() {
     NOTES = (await r.json()).notes || [];
   } catch (e) {
     LIVE = false;
-    // 本地服務不在，就退回倉庫裡的注釋檔（線上即走這一路）
+    // 本地服務不在，就退回倉庫裡的注釋檔（線上即走這一路）。
+    // 線上這兩部經只取節選版 web.json，完整注文不公開。
     try {
-      const r = await fetch(bust("annotations/" + TEXT + ".json"), { cache: "no-store" });
+      const src = WEB_EXCERPT ? "annotations/" + TEXT + ".web.json" : "annotations/" + TEXT + ".json";
+      const r = await fetch(bust(src), { cache: "no-store" });
       if (r.ok) {
         const d = await r.json();
         NOTES = (Array.isArray(d) ? d : d.notes) || [];
@@ -260,7 +265,7 @@ async function boot() {
     } catch (e2) { /* 沒有注釋檔也照常讀經 */ }
     READONLY = true;
     document.body.classList.add("ro");
-    toast("唯讀：注文取自倉庫，只能看不能改");
+    toast(WEB_EXCERPT ? "唯讀：線上只公開節選注文，完整注釋請見出版書" : "唯讀：注文取自倉庫，只能看不能改");
   }
 
   await loadTerms();
@@ -317,7 +322,8 @@ function renderFront() {
     '<h1 class="front-t">' + esc(DOC.title || "") + "</h1>" +
     (DOC.author ? '<p class="front-a">' + esc(DOC.author) + "</p>" : "") +
     '<p class="front-n">' + js.length + " 分　·　點一分即讀一分　·　鍵盤 ← → 可翻" +
-    (DOC.progress ? "　·　" + esc(DOC.progress) : "") + "</p>" +
+    (WEB_EXCERPT ? "　·　線上公開前二分注文為節選" :
+      DOC.progress ? "　·　" + esc(DOC.progress) : "") + "</p>" +
     '<div class="front-list">' + col(js.slice(0, half)) + col(js.slice(half)) + "</div>" +
     '<p class="front-note">分名依通行本，相傳梁昭明太子所分，非經本文；大正藏羅什本無此分。</p>';
   wrap.innerHTML = "";
